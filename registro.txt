@@ -1,0 +1,139 @@
+Registro do Desafio Técnico — Deep Seed Solutions
+
+1. Identificação
+
+- Candidato: Matheus Holanda Passos
+- Inteligência Artificial utilizada: ChatGPT (GPT-6)
+- Linguagem de programação: Python 3
+- Ambiente de desenvolvimento: IntelliJ IDEA
+
+2. Primeiro pedido enviado à IA
+
+Leia os textos das propostas A a G do desafio técnico.
+
+Para cada proposta, extraia:
+
+- Custo total em reais.
+- Prazo de entrega dos materiais em dias úteis.
+- Quantidade de pessoas atendidas.
+
+Indique o número do trecho de onde saiu cada informação.
+
+Considere somente a versão final de cada proposta. Se alguma informação não estiver explicitamente disponível, utilize null.
+
+Não faça a classificação ainda. Quero apenas a extração dos dados, sem presumir informações que não estejam nos textos.
+
+3. Primeira resposta da IA (sem alterações)
+A partir dos textos fornecidos no documento, a extração dos dados é:
+[
+  {
+    "id": "A",
+    "custo_reais": 2400,
+    "prazo_dias_uteis": 4,
+    "pessoas": 60,
+    "fontes": {
+      "custo_reais": "01",
+      "prazo_dias_uteis": "01",
+      "pessoas": "01"
+    }
+  },
+  {
+    "id": "B",
+    "custo_reais": 2500,
+    "prazo_dias_uteis": 3,
+    "pessoas": 60,
+    "fontes": {
+      "custo_reais": "03",
+      "prazo_dias_uteis": "03",
+      "pessoas": "03"
+    }
+  },
+  {
+    "id": "C",
+    "custo_reais": 3100,
+    "prazo_dias_uteis": 2,
+    "pessoas": 90,
+    "fontes": {
+      "custo_reais": "04",
+      "prazo_dias_uteis": "04",
+      "pessoas": "04"
+    }
+  },
+  {
+    "id": "D",
+    "custo_reais": 2200,
+    "prazo_dias_uteis": null,
+    "pessoas": 80,
+    "fontes": {
+      "custo_reais": "05",
+      "prazo_dias_uteis": null,
+      "pessoas": "05"
+    }
+  },
+  {
+    "id": "E",
+    "custo_reais": 1800,
+    "prazo_dias_uteis": 6,
+    "pessoas": 70,
+    "fontes": {
+      "custo_reais": "07",
+      "prazo_dias_uteis": "07",
+      "pessoas": "07"
+    }
+  },
+  {
+    "id": "F",
+    "custo_reais": 3000,
+    "prazo_dias_uteis": 5,
+    "pessoas": 50,
+    "fontes": {
+      "custo_reais": "08",
+      "prazo_dias_uteis": "08",
+      "pessoas": "08"
+    }
+  },
+  {
+    "id": "G",
+    "custo_reais": 0,
+    "prazo_dias_uteis": 5,
+    "pessoas": 20,
+    "fontes": {
+      "custo_reais": "09",
+      "prazo_dias_uteis": "09",
+      "pessoas": "09"
+    }
+  }
+]
+
+4. Testes realizados
+
+Teste 1 — Limites máximos permitidos
+
+- Entrada: custo de R$ 3.000, prazo de 5 dias úteis e atendimento de 10 pessoas.
+- Esperado: proposta aprovada.
+- Obtido: [] (nenhum motivo de reprovação).
+- Resultado: conforme esperado (teste aprovado).
+
+Teste 2 — Custo zero
+
+- Entrada: custo de R$ 0, prazo de 5 dias úteis e atendimento de 10 pessoas.
+- Esperado: proposta aprovada (zero é valor, não dado ausente).
+- Obtido: [] (nenhum motivo de reprovação).
+- Resultado: conforme esperado (teste aprovado).
+
+Teste 3 — Informação ausente
+
+- Entrada: custo de R$ 1.000, prazo não informado (None) e atendimento de 10 pessoas.
+- Esperado: proposta reprovada pela ausência do prazo.
+- Obtido: ['Informação ausente: prazo de entrega'].
+- Resultado: conforme esperado (teste aprovado).
+
+5. Explicação do processo
+
+A IA foi usada apenas para extrair os dados das propostas e os trechos de origem, gerando o JSON da seção 3.
+Conferi os valores no documento original, com atenção à versão final da proposta B e à ausência do prazo na proposta D; não foram necessárias correções nos valores extraídos.
+O programa em Python (classificar.py) lê o propostas.json da mesma pasta e faz a classificação sem novas chamadas à IA,
+validando custo (até R$ 3.000), prazo (até 5 dias úteis) e presença dos dados obrigatórios, e separando aprovadas e reprovadas com o motivo.
+As propostas aprovadas são ordenadas por pessoas atendidas (decrescente), custo (crescente) e código (crescente).
+A proposta A ficou em 1º lugar por empatar com B em pessoas e ter menor custo.
+Três testes simples foram realizados e passaram conforme o esperado.
