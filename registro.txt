@@ -136,4 +136,4 @@ O programa em Python (classificar.py) lê o propostas.json da mesma pasta e faz 
 validando custo (até R$ 3.000), prazo (até 5 dias úteis) e presença dos dados obrigatórios, e separando aprovadas e reprovadas com o motivo.
 As propostas aprovadas são ordenadas por pessoas atendidas (decrescente), custo (crescente) e código (crescente).
 A proposta A ficou em 1º lugar por empatar com B em pessoas e ter menor custo.
-Três testes simples foram realizados e passaram conforme o esperado.
+Foram realizados testes manuais e seis testes automatizados com unittest, todos com resultados conforme o esperado.
